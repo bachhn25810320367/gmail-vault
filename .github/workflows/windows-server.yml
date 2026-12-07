@@ -19,7 +19,9 @@ jobs:
       - uses: Swatinem/rust-cache@v2
       - name: Normalize SQL to LF (sqlx checksums)
         shell: bash
-        run: sed -i 's/\r$//' crates/vault-server/migrations/*.sql
+        run: |
+          sed -i 's/\r$//' crates/vault-server/migrations/*.sql
+          touch crates/vault-server/src/main.rs
       - name: Build server binary
         run: cargo build --release -p vault-server
       - uses: actions/upload-artifact@v4
