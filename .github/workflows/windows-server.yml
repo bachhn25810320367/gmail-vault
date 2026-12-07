@@ -1,0 +1,26 @@
+name: windows-server
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "crates/vault-server/**"
+      - "crates/vault-core/**"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - ".github/workflows/windows-server.yml"
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Build server binary
+        run: cargo build --release -p vault-server
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vault-server-windows
+          path: target/release/vault-server.exe
+          if-no-files-found: error
